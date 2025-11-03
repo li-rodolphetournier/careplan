@@ -10,6 +10,7 @@ lerna-debug.log*
 node_modules
 dist
 dist-ssr
+docs/*
 *.local
 .docker
 
@@ -17,6 +18,7 @@ dist-ssr
 .vscode/*
 !.vscode/extensions.json
 .cursor/*
+.cursorrules
 .idea
 .DS_Store
 *.suo

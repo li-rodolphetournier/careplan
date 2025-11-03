@@ -1,12 +1,13 @@
 import { expect, test } from '@playwright/test';
 
 test('home page loads correctly', async ({ page }) => {
-  // Navigate to the home page
   await page.goto('/');
 
-  // Check that the page contains the welcome message
-  await expect(page.getByText('Bienvenue sur Care Plan')).toBeVisible();
-
-  // Check that the page title is correct
-  await expect(page).toHaveTitle('Care Plan - Gestion Médicale Intelligente');
+  // Robust, accessible assertions matching the current login page
+  await expect(page).toHaveTitle(/care plan/i);
+  await expect(page.getByRole('img', { name: /care plan/i })).toBeVisible();
+  await expect(page.getByRole('form', { name: /formulaire de connexion/i })).toBeVisible();
+  await expect(page.getByLabel(/identifiant/i)).toBeVisible();
+  await expect(page.getByLabel(/mot de passe/i)).toBeVisible();
+  await expect(page.getByRole('button', { name: /se connecter/i })).toBeVisible();
 });
